@@ -41,7 +41,7 @@
       <div class="meter-perfect" id="meterPerfect"></div>
       <div class="meter-ball" id="meterBall"></div>
     </div>
-    <div class="meter-hint">Tap anywhere when the ball hits the green zone</div>
+    <div class="meter-hint" id="meterHint">Tap anywhere when the ball hits the green zone</div>
   </div>
 
   <button type="button" class="hud" id="swing">SWING</button>
@@ -79,7 +79,7 @@
 
       <div class="records" id="menuRecords">Best score 0 · Longest homer —</div>
       <button type="button" class="go" id="btnPlay">Play ball!</button>
-      <p class="how">Phone: tap SWING or anywhere on the field. Computer: click or press Space. Swing when the meter says NOW.</p>
+      <p class="how">Phone: tap SWING or anywhere on the field. Computer: click or press Space. Xbox controller: press A. Swing when the meter says NOW.</p>
     </div>
   </div>
 
@@ -95,6 +95,7 @@
   </div>
 
   <script src="vendor/three.min.js"></script>
+  <script src="pad.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

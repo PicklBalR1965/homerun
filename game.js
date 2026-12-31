@@ -1503,12 +1503,28 @@ pC[i * 4 + 3] = tw;
     if (avg > 23 && ratio > 0.8) { before = avg; keep = ratio; ratio = Math.max(0.8, ratio * 0.8); renderer.setPixelRatio(ratio); }
   }
 
+  // Xbox and other controllers: any main button swings, Menu opens the menu.
+  var hintWords = $('meterHint').textContent, buzzed = null;
+  PAD.onchange = function () { $('meterHint').textContent = PAD.on ? 'Press A when the ball hits the green zone' : hintWords; };
+  function padStep(dt) {
+    if (!PAD.poll()) return;
+    var h = PAD.hit, menu = $('menu'), over = $('over');
+    if (h.y) $('btnSound').click();
+    if (!over.hidden) { if (h.b) openMenu(); else PAD.menu(over, dt, $('btnAgain')); return; }
+    if (!menu.hidden) { if (h.menu) startGame(); else PAD.menu(menu, dt, $('btnPlay')); return; }
+    PAD.play();
+    if (h.menu || h.view) { openMenu(); return; }
+    if (h.a || h.b || h.x || h.rt || h.lt || h.rb || h.lb) trySwing();
+    if (G.result !== buzzed) { buzzed = G.result; if (G.result && G.flying) PAD.buzz(G.result.perfect ? 220 : 110, G.result.perfect ? 1 : 0.6); }
+  }
+
   var last = performance.now();
   function tick(now) {
     requestAnimationFrame(tick);
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     if (!document.hidden) tune(now - last);
     last = now;
+    padStep(dt);
     for (var t = dt; t > 0; t -= 1 / 120) step(Math.min(t, 1 / 120));
     pose(dt);
     cam(dt);
