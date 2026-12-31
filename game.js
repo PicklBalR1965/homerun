@@ -1067,6 +1067,7 @@
     $('overTitle').textContent = G.hr >= 7 ? 'What a show!' : G.hr >= 3 ? 'Nice hitting!' : 'Good swings!';
     $('overScore').textContent = G.hr + ' HR';
     $('overDetail').textContent = 'Score ' + G.score + ' · Longest ' + (G.longest ? G.longest + ' ft' : '—') + ' · Best ' + saved.best;
+    GOALS.rate($('overStars'), G.hr, { easy: [4, 7, 10], normal: [3, 5, 8], hard: [1, 3, 5] }[G.diff], 'home runs');
     $('over').hidden = false;
     document.body.classList.remove('playing');
     drawBoard('HOME RUN DERBY', G.hr, '10/10', saved.best, rec ? 'NEW RECORD!' : 'FINAL');
@@ -1128,6 +1129,7 @@
   }
 
   function resolveSwing() {
+    if (G.n === 0) sweet = 0;
     var c = cfg();
     var err = G.swingT - G.pitch.T;
     G.judged = true;
@@ -1173,6 +1175,32 @@
     else callout('Late — pushed it', 'good', 0.8);
   }
 
+  GOALS.setup({ key: 'homerunDerby.goals', list: [
+    { id: 'first', name: 'Going, going, gone', tip: 'Hit your first home run.' },
+    { id: 'row3', name: 'Three in a row', tip: 'Hit 3 home runs in a row.' },
+    { id: 'row6', name: 'On fire', tip: 'Hit 6 home runs in a row.' },
+    { id: 'five', name: 'High five', tip: 'Hit 5 home runs in one round.' },
+    { id: 'ten', name: 'Perfect ten', tip: 'Hit all 10 pitches out of the park.' },
+    { id: 'sweet', name: 'Sweet spot', tip: 'Hit 5 perfect swings in one round.' },
+    { id: 'fast', name: 'Bring the heat', tip: 'Hit a home run off a Fast pitch.' },
+    { id: 'norm', name: 'Step it up', tip: 'Hit 5 home runs in a round on Normal.' },
+    { id: 'hard1', name: 'Tough out', tip: 'Hit a home run on Hard.' },
+    { id: 'hard5', name: 'Camp legend', tip: 'Hit 5 home runs in a round on Hard.' }
+  ] });
+  var sweet = 0;
+  function checkGoals(R) {
+    if (G.n === 1) sweet = 0;
+    if (R.perfect && ++sweet >= 5) GOALS.win('sweet');
+    if (!R.hr || R.foul) return;
+    GOALS.win('first');
+    if (G.streak >= 3) GOALS.win('row3');
+    if (G.streak >= 6) GOALS.win('row6');
+    if (G.speed === 'fast') GOALS.win('fast');
+    if (G.diff === 'hard') GOALS.win('hard1');
+    if (G.hr >= 5) { GOALS.win('five'); if (G.diff === 'normal') GOALS.win('norm'); if (G.diff === 'hard') GOALS.win('hard5'); }
+    if (G.hr >= 10) GOALS.win('ten');
+  }
+
   function settleFlight() {
     var R = G.result;
     var ft = Math.round(R.dist * 3.28084);
@@ -1200,6 +1228,7 @@
     hud();
     G.st = 'result';
     G.hold = R.hr ? 2.0 : 1.15;
+    checkGoals(R);
   }
 
   function stepFlight(dt) {
@@ -1509,6 +1538,7 @@ pC[i * 4 + 3] = tw;
   function padStep(dt) {
     if (!PAD.poll()) return;
     var h = PAD.hit, menu = $('menu'), over = $('over');
+    if (GOALS.pad(dt, PAD)) return;
     if (h.y) $('btnSound').click();
     if (!over.hidden) { if (h.b) openMenu(); else PAD.menu(over, dt, $('btnAgain')); return; }
     if (!menu.hidden) { if (h.menu) startGame(); else PAD.menu(menu, dt, $('btnPlay')); return; }
