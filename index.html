@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Home Run Derby">
+  <meta name="theme-color" content="#0b1c33">
+  <meta name="description" content="Home Run Derby — a kid-friendly baseball game. Tap to swing and launch home runs.">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Home Run Derby</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div id="load">Turning on the stadium lights…</div>
+
+  <div class="hud" id="hud">
+    <div id="scoreboard">
+      <div class="sb-brand">HOME RUN DERBY</div>
+      <div class="sb-grid">
+        <div><span>HR</span><b id="hHR">0</b></div>
+        <div><span>PITCH</span><b id="hPitch">1/10</b></div>
+        <div><span>STREAK</span><b id="hStreak">0</b></div>
+        <div><span>LONGEST</span><b id="hLong">—</b></div>
+      </div>
+      <div class="sb-best" id="hBest">Best 0</div>
+    </div>
+    <div id="hudBtns">
+      <button type="button" id="btnSound" aria-label="Toggle sound">🔊</button>
+      <button type="button" id="btnMenu">Menu</button>
+    </div>
+  </div>
+
+  <div id="meter" class="hud" aria-hidden="true">
+    <div class="meter-label" id="meterLabel">Wait for the pitch</div>
+    <div class="meter-track">
+      <div class="meter-zone" id="meterZone"></div>
+      <div class="meter-perfect" id="meterPerfect"></div>
+      <div class="meter-ball" id="meterBall"></div>
+    </div>
+    <div class="meter-hint">Tap anywhere when the ball hits the green zone</div>
+  </div>
+
+  <button type="button" class="hud" id="swing">SWING</button>
+  <div id="callout"></div>
+  <div id="flash"></div>
+
+  <div class="overlay" id="menu">
+    <div class="card">
+      <p class="eyebrow">Camp Curiosity</p>
+      <h1>Home Run <span>Derby</span></h1>
+      <p class="tagline">Slow pitches. Big hits. Fireworks when you go yard.</p>
+
+      <h2>Difficulty</h2>
+      <div class="choices" id="diffChoices">
+        <button type="button" class="choice sel" data-diff="easy">
+          <b>Easy</b>
+          <small>Slow pitches and a huge timing window. Best for kids.</small>
+        </button>
+        <button type="button" class="choice" data-diff="normal">
+          <b>Normal</b>
+          <small>A bit quicker, still friendly.</small>
+        </button>
+        <button type="button" class="choice" data-diff="hard">
+          <b>Hard</b>
+          <small>Faster pitches and a tighter window.</small>
+        </button>
+      </div>
+
+      <h2>Pitch speed</h2>
+      <div class="choices three" id="speedChoices">
+        <button type="button" class="choice sel" data-speed="slow"><b>Slow</b></button>
+        <button type="button" class="choice" data-speed="medium"><b>Medium</b></button>
+        <button type="button" class="choice" data-speed="fast"><b>Fast</b></button>
+      </div>
+
+      <div class="records" id="menuRecords">Best score 0 · Longest homer —</div>
+      <button type="button" class="go" id="btnPlay">Play ball!</button>
+      <p class="how">Phone: tap SWING or anywhere on the field. Computer: click or press Space. Swing when the meter says NOW.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="over" hidden>
+    <div class="card result">
+      <p class="eyebrow" id="overKicker">Final</p>
+      <h1 id="overTitle">Nice hitting!</h1>
+      <div class="big-score" id="overScore">0 HR</div>
+      <p id="overDetail"></p>
+      <button type="button" class="go" id="btnAgain">Play again</button>
+      <button type="button" class="ghost" id="btnChange">Change settings</button>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
