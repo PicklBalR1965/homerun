@@ -285,3 +285,35 @@ h2 {
   .choice { min-height: 44px; padding: 8px 10px; }
   #callout { top: 16%; }
 }
+
+/* Phones: keep every button on the screen */
+#scoreboard { flex: 0 1 auto; }
+.sb-grid b { white-space: nowrap; }
+@media (max-width: 480px) {
+  #scoreboard { flex: 1 1 0; min-width: 0; max-width: 290px; padding: 9px 10px 8px; }
+  .sb-grid { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 5px; }
+  .sb-grid span { font-size: 9px; letter-spacing: 0.02em; }
+  .sb-grid b { font-size: 17px; }
+  .sb-best { font-size: 11px; }
+  #hudBtns { gap: 6px; }
+  #hudBtns button { min-width: 44px; min-height: 44px; padding: 0 9px; font-size: 14px; }
+}
+#menu .go { position: sticky; bottom: 0; }
+@media (max-height: 500px) {
+  .overlay { padding-top: calc(env(safe-area-inset-top) + 6px); padding-bottom: calc(env(safe-area-inset-bottom) + 6px); }
+  #menu .card { width: min(700px, 100%); padding: 10px 14px; border-radius: 18px; }
+  #menu .eyebrow { display: none; }
+  #menu h1 { font-size: 24px; }
+  #menu h2 { margin: 8px 0 4px; }
+  #diffChoices { grid-template-columns: repeat(3, 1fr); }
+  #menu .choice small { font-size: 11px; line-height: 1.2; }
+  .records { margin-top: 8px; font-size: 13px; }
+  .go { margin-top: 8px; min-height: 46px; font-size: 19px; }
+}
+@media (max-width: 480px) and (max-height: 700px) {
+  #menu .card { padding: 14px; }
+  #menu h1 { font-size: 28px; }
+  #menu h2 { margin: 10px 0 6px; }
+  #menu .tagline, #menu .how, #menu .choice small { display: none; }
+  #menu .choice { min-height: 44px; padding: 9px 10px; }
+}

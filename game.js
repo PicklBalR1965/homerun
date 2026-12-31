@@ -6,9 +6,9 @@
   var STORE = 'homerunDerby.v2';
 
   var DIFF = {
-    easy:   { pitch: 2.55, window: 0.40, perfect: 0.13, move: 0.00, power: 1.12, foul: 0.08 },
-    normal: { pitch: 1.85, window: 0.24, perfect: 0.08, move: 0.10, power: 1.04, foul: 0.18 },
-    hard:   { pitch: 1.28, window: 0.15, perfect: 0.05, move: 0.22, power: 1.00, foul: 0.28 }
+    easy:   { pitch: 2.55, window: 0.40, perfect: 0.13, move: 0.00, power: 1.12, soft: 1.0, foul: 0.08 },
+    normal: { pitch: 1.85, window: 0.24, perfect: 0.08, move: 0.10, power: 1.08, soft: 0.45, foul: 0.12 },
+    hard:   { pitch: 1.28, window: 0.15, perfect: 0.05, move: 0.22, power: 1.05, soft: 0.75, foul: 0.28 }
   };
   var SPEED = { slow: 1.28, medium: 1.0, fast: 0.78 };
 
@@ -807,6 +807,7 @@
       perfect: d.perfect,
       move: d.move,
       power: d.power,
+      soft: d.soft,
       foul: d.foul
     };
   }
@@ -972,7 +973,7 @@
     if (foul) dir = (dir < 0 ? -1 : 1) * rand(50, 68) * DEG;
     var up = (G.diff === 'easy' ? 31 : 27) + 6 * q + (Math.random() - 0.5) * (G.diff === 'easy' ? 2.5 : 6);
     up = clamp(up, 20, 38) * DEG;
-    var speed = (31 + 12 * q) * c.power * (perfect ? 1.06 : 1) * (G.diff === 'easy' ? 1.08 : 1);
+    var speed = (43 - 12 * (1 - q) * c.soft) * c.power * (perfect ? 1.06 : 1) * (G.diff === 'easy' ? 1.08 : 1);
     G.ballVel.set(Math.sin(dir) * Math.cos(up) * speed, Math.sin(up) * speed, Math.cos(dir) * Math.cos(up) * speed);
     G.flying = true;
     G.flightT = 0;
