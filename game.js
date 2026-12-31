@@ -865,7 +865,15 @@
     callout('Get ready!', 'gold', 1.1);
   }
 
+  function rememberRecords() {
+    var changed = false;
+    if (G.score > saved.best) { saved.best = G.score; changed = true; }
+    if (G.longest > saved.longest) { saved.longest = G.longest; changed = true; }
+    if (changed) persist();
+  }
+
   function openMenu() {
+    rememberRecords();
     G.on = false;
     G.st = 'menu';
     G.flying = false;
@@ -1009,6 +1017,7 @@
       roar(1);
       fireworks(ft > 440 ? 10 : 7);
       [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.22, i * 0.1, 'triangle', 0.09); });
+      rememberRecords();
       drawBoard('HOME RUN DERBY', G.hr, G.n + '/' + PITCHES, saved.best, ft + ' FT');
     } else {
       G.streak = 0;
